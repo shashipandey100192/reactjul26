@@ -19,6 +19,9 @@ import Headoffice from './modules/users/mainbranch/Headoffice';
 import Apperror from './modules/sharecomponents/Apperror';
 import Graphpage from './modules/users/userdashboard/Graphpage';
 import Dashboardpage from './modules/users/userdashboard/Dashboardpage';
+import Reduxpage from './modules/users/redux/Reduxpage.js';
+import { Provider } from 'react-redux';
+import { Myactionstore } from './modules/users/redux/Mystore.js';
 // import Lazypage from './modules/users/userdashboard/Lazypage';
 const Lazypage = lazy(()=>import("./modules/users/userdashboard/Lazypage.js"));
 
@@ -27,6 +30,7 @@ const Lazypage = lazy(()=>import("./modules/users/userdashboard/Lazypage.js"));
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <Provider store={Myactionstore}>
     <BrowserRouter>
       <Routes>
         <Route path='' element={<Homepage/>}/>
@@ -42,6 +46,7 @@ root.render(
                       <Lazypage/>
                   </Suspense>}>
               </Route>
+              <Route path='reduxpage' element={<Reduxpage/>}> </Route>
 
               <Route path='*' element={<Apperror/>}/>
         </Route>
@@ -55,6 +60,6 @@ root.render(
 
       </Routes>
     </BrowserRouter>
-
+</Provider>
   </React.StrictMode>
 );

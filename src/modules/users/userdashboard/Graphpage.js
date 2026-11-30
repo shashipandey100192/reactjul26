@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
     BarChart,
     Bar,
@@ -8,77 +8,70 @@ import {
     Tooltip,
     Legend
 } from 'recharts';
+import axios from 'axios';
+import { useState } from 'react';
 
 
-const data = [
-    {
-        name: 'Page A',
-        uv: 4000,
-        pv: 2400,
-        amt: 2400,
-    },
-    {
-        name: 'Page B',
-        uv: 3000,
-        pv: 1398,
-        amt: 2210,
-    },
-    {
-        name: 'Page C',
-        uv: 2000,
-        pv: 9800,
-        amt: 2290,
-    },
-    {
-        name: 'Page D',
-        uv: 2780,
-        pv: 3908,
-        amt: 2000,
-    },
-    {
-        name: 'Page E',
-        uv: 1890,
-        pv: 4800,
-        amt: 2181,
-    },
-    {
-        name: 'Page F',
-        uv: 2390,
-        pv: 3800,
-        amt: 2500,
-    },
-    {
-        name: 'Page G',
-        uv: 3490,
-        pv: 4300,
-        amt: 2100,
-    },
-];
 
 
 
 function Graphpage() {
+    const [cards,updatecard]=useState([]);
+    const [mycat,updatecat]=useState([]);
+    const [xyz,abc]=useState([]);
+    const myapidata = ()=>{
+        axios.get("https://dummyjson.com/products?limit=150").then((r)=>{
+            console.log(r);
+            updatecard(r.data.products);
+            abc(r.data.products);
+
+        const myc = r.data.products.map((c)=>{
+            return c.category
+        });
+
+        const que = [...new Set(myc)];
+        updatecat(que);
+
+        })
+    };
+    useEffect(()=>{
+        myapidata();
+    },[])
+
+    const myopt = (a)=>{
+        console.log(a.target.value);
+        const filterdata = xyz.filter((d)=>{
+            return d.category===a.target.value;
+        });
+        updatecard(filterdata);
+    }
+
+
     return (
         <div className='container-fluid'>
             <div className='row'>
                 <div className='col-md-3'>
-                    <select className='form-select'>
-                        <option>sdf</option>
+                    <select className='form-select' onChange={myopt}>
+                        {mycat.map((p)=>{
+                            return(
+                                <option>{p}</option>
+                            )
+                        })}
+                        
                     </select>
                 </div>
                 <div className='col-12 g-0'>
                     <BarChart
                         style={{ width: '100%', maxWidth: '100%', maxHeight: '70vh', aspectRatio: 1.618 }}
                         responsive
-                        data={data}>
+                        data={cards}>
                         {/* <CartesianGrid /> */}
-                        <XAxis dataKey="name"/>
+                        <XAxis dataKey="brand"/>
                         <YAxis width="auto"/>
                         <Tooltip/>
                         <Legend />
-                        <Bar dataKey="pv" barSize={20} fill="red"/>
-                        <Bar dataKey="uv" barSize={20} fill="green"/>
-                        <Bar dataKey="amt" barSize={20} fill={"orange"}/>
+                        <Bar dataKey="price" barSize={20} fill="red"/>
+                        <Bar dataKey="stock" barSize={20} fill="green"/>
                     </BarChart>
                 </div>
             </div>

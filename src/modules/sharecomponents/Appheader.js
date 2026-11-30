@@ -1,6 +1,8 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
 
 function Appheader() {
+  const studentage = useSelector((state)=>state.counter.age);
   return (
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
@@ -18,7 +20,7 @@ function Appheader() {
         </li>
        
         <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          <a class="nav-link disabled" aria-disabled="true"> {studentage}</a>
         </li>
       </ul>
       <form class="d-flex" role="search">
