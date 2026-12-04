@@ -26,7 +26,8 @@ export const Changesetting = {
         showAvatar: true,
     },
     audio: {
-        disabled: false
+        disabled: false,
+        language: "hi-IN",
     },
     voice: {
         disabled: false
